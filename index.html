@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+    </style>
+</head>
+<body>
+
+    <!-- Main Banner Container -->
+    <div class="banner">
+
+        <!-- Title -->
+        <h1>Things I Want to Explore in My Lifetime</h1>
+
+        <!-- List of Goals -->
+        <ul id="exploreList">
+            <li>Visit Japan</li>
+            <li>Learn Scuba Diving</li>
+            <li>Travel Around Europe</li>
+        </ul>
+
+        <!-- Input Field -->
+        <input type="text" id="itemInput" placeholder="Enter new item">
+
+        <br>
+
+        <!-- Buttons -->
+        <button onclick="addItem()">Add Item</button>
+        <button onclick="changeFont()">Change Font</button>
+        <button onclick="makeBold()">Make Bold</button>
+
+    </div>
+
+    <script>
+        // Function for adding a new item to the list
+        function addItem() {
+            const input = document.getElementById('itemInput');
+            const ul = document.getElementById('exploreList');
+
+            // Check if input is not empty
+            if (input.value.trim() !== '') {
+
+                // Create new list item
+                const li = document.createElement('li');
+                li.textContent = input.value;
+
+                // Add list item to unordered list
+                ul.appendChild(li);
+
+                // Clear input field
+                input.value = '';
+            }
+        }
+
+        // Function for changing font family
+        function changeFont() {
+            const list = document.getElementById('exploreList');
+            list.style.fontFamily = 'Courier New';
+        }
+
+        // Function for making text bold
+        function makeBold() {
+            const items = document.querySelectorAll('#exploreList li');
+
+            items.forEach(item => {
+                item.style.fontWeight = 'bold';
+            });
+        }
+    </script>
+
+</body>
+</html>
